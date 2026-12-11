@@ -39,6 +39,14 @@ En modo gratuito el trabajo de cada paso lo haces tú (o tu equipo): el tablero 
 **Opcional y de pago:** el chat con IA de los agentes necesita una clave de la API de Claude con saldo (ver más abajo). Sin ella, la app funciona igual y lo indica claramente.
 
 
+## Abrir con doble clic (Windows)
+
+Dentro de la carpeta `agencia-ia` hay dos archivos:
+- **`Abrir oficina.bat`**: inicia la oficina y abre el navegador. La primera vez instala lo necesario.
+- **`Abrir oficina (celular).bat`**: lo mismo, en modo celular (muestra la dirección y el PIN para el teléfono).
+
+Para tenerlo en el escritorio: clic derecho sobre el archivo → **Mostrar más opciones** → **Enviar a** → **Escritorio (crear acceso directo)**. No muevas el archivo `.bat` fuera de la carpeta `agencia-ia`: usa el acceso directo.
+
 ## Instalación (Windows, Mac o Linux)
 
 1. Instala [Node.js 22 LTS](https://nodejs.org) (versión 22.13 o superior).
