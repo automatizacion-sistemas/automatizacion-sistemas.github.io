@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify';
 import multipart from '@fastify/multipart';
-import { config } from './config.js';
+import path from 'node:path';
+import fastifyStatic from '@fastify/static';
+import { config, ROOT_DIR } from './config.js';
 import { db, newId, now } from './db.js';
 import { addClient } from './events.js';
 import { listActivity, logActivity } from './activity.js';
@@ -326,6 +328,12 @@ registerCalendar(app);
 registerTasks(app);
 registerVideo(app);
 registerImportFolder(app);
+
+// Versión compilada de la web (npm run build): el servidor también la sirve, todo en un solo puerto.
+const WEB_DIST = path.join(ROOT_DIR, 'web', 'dist');
+if (fs.existsSync(path.join(WEB_DIST, 'index.html'))) {
+  await app.register(fastifyStatic, { root: WEB_DIST, prefix: '/', decorateReply: false, index: ['index.html'], wildcard: false });
+}
 
 app.get('/api/agents', async () => ({
   agents: AGENT_IDS.map((id) => ({ id, name: PERSONAS[id].name, role: PERSONAS[id].role })),
